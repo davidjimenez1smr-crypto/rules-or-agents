@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IBIA demo</title>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; script-src 'none'; base-uri 'self'; form-action 'none'">
+  <link rel="stylesheet" href="assets/ibia.css">
+  <link rel="icon" href="assets/ibia.svg" type="image/svg+xml">
+  <style>
+    .home { max-width: 760px; margin: 0 auto; }
+    .home ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+    .home li a { display: block; padding: 16px 18px; background: #fff; border: 1px solid #e3e7ec; border-radius: 12px; text-decoration: none; color: #1f2a37; }
+    .home li a:hover { border-color: #0057B8; }
+    .home li b { display: block; color: #0057B8; font-size: 16px; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="ibia home">
+    <header class="ibia-cab"><img src="assets/ibia.svg" alt="" class="ibia-logo">
+      <div class="ibia-titulo"><span class="ibia-nombre">IBIA · Multi-agent system</span><span class="ibia-sub">Rules or agents? · final degree project</span></div>
+      <div class="ibia-cab-acciones"><span class="demo-etq">Simulated demo · synthetic data</span></div></header>
+    <p class="ibia-ayuda">Three views of the same live activity. Everything is a static replay of invented questions: there is no server, no database and no connection to any company system.</p>
+    <ul>
+      <li><a href="vivo/"><b>● Live</b>Entry, IBIA, agents by department, data sources and the activity feed.</a></li>
+      <li><a href="red/"><b>🧠 Neural network</b>Step-by-step explainer: question, tokens, memory, router, agent, tools and data, answer.</a></li>
+      <li><a href="oficina/"><b>🏢 Office</b>3D Lego-style office: agents moving between departments, with a guided tour.</a></li>
+    </ul>
+  </div>
+</body>
+</html>
