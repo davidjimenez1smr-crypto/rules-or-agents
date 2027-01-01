@@ -5,6 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var raiz = $('.ibia');
+  if (location.hash === '#embed') document.documentElement.classList.add('embebido');
   var vista = raiz.getAttribute('data-vista');   // 'vivo' | 'espacio' | 'oficina'
   var Mock = window.IbiaMock;
 
@@ -35,15 +36,15 @@
   raiz.innerHTML =
     '<header class="ibia-cab"><img src="../assets/ibia.svg" alt="" class="ibia-logo">' +
     '<div class="ibia-titulo"><span class="ibia-nombre">MAS · Multi-agent system</span><span class="ibia-sub">IBIA · the company’s AI assistant</span></div>' +
-    '<div class="ibia-cab-acciones"><span class="demo-etq" title="Nothing here is real: agents, questions and answers are invented and replayed in a loop">Simulated demo · synthetic data</span></div></header>' +
+    '<div class="ibia-cab-acciones"><a class="demo-volver" href="../../index.html#live">← Back to the project</a><span class="demo-etq" title="Nothing here is real: agents, questions and answers are invented and replayed in a loop">Simulated demo · synthetic data</span></div></header>' +
     '<nav class="ibia-areas" aria-label="Views">' +
-    '<a href="../vivo/" class="ibia-areas-pend' + (vista === 'vivo' ? ' activa' : '') + '"' + (vista === 'vivo' ? ' aria-current="page"' : '') + '>● Live</a>' +
-    '<a href="../red/"' + (vista === 'espacio' ? ' class="activa" aria-current="page"' : '') + '>🧠 Neural network</a>' +
-    '<a href="../oficina/"' + (vista === 'oficina' ? ' class="activa" aria-current="page"' : '') + '>🏢 Office</a></nav>' +
+    '<a href="../vivo/index.html" class="ibia-areas-pend' + (vista === 'vivo' ? ' activa' : '') + '"' + (vista === 'vivo' ? ' aria-current="page"' : '') + '>● Live</a>' +
+    '<a href="../red/index.html"' + (vista === 'espacio' ? ' class="activa" aria-current="page"' : '') + '>🧠 Neural network</a>' +
+    '<a href="../oficina/index.html"' + (vista === 'oficina' ? ' class="activa" aria-current="page"' : '') + '>🏢 Office</a></nav>' +
     '<main class="ibia-main" id="main" tabindex="-1">' +
     '<div class="ibia-bloque-cab"><h2>' + cfg.titulo + '</h2><p class="ibia-ayuda">' + cfg.ayuda +
     ' In the real system the question text and who asked are never shown; here every question is synthetic.</p>' +
-    '<button type="button" class="ibia-btn ibia-btn-discreto" id="sim-pregunta" title="Plays one more synthetic question">Simulate question</button> ' +
+    '<button type="button" class="ibia-btn demo-sim" id="sim-pregunta" title="Plays one more synthetic question">▶ Simulate question</button> ' +
     '<button type="button" class="ibia-btn ibia-btn-discreto" id="sim-tarea" title="Plays one more synthetic scheduled task">Simulate scheduled task</button></div>' +
     '<div class="ibia-vivo"><section class="ibia-panel' + (vista === 'vivo' ? ' ibia-vivo-escena' : '') + '" id="escena"' + (vista === 'vivo' ? '' : ' style="padding:0;overflow:hidden"') + '></section>' +
     '<aside class="ibia-panel ibia-vivo-feed"><h3 class="ibia-h3">Activity</h3><ol id="feed"><li class="ibia-mudo">Waiting for questions…</li></ol></aside></div>' +

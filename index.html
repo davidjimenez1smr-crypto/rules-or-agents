@@ -4,135 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rules or agents?</title>
-<meta name="claude:search" content="An interactive companion page to a dissertation poster comparing rule-based automation with multi-agent LLM assistants inside a corporate intranet. Visitors replay example questions through the permission check, router and agents, watch embedded live demos of the agent views (a live feed, a neural-network explainer and a 3D office), and explore the evaluation results by task. Clean engineering-datasheet look in blue and orange.">
+<meta name="claude:search" content="An interactive companion page to a dissertation poster comparing rule-based automation with multi-agent LLM assistants inside a corporate intranet. Visitors watch embedded live demos of the agent views (a live feed, a neural-network explainer and a 3D office), replay example questions through the permission check, router and agents, and explore the evaluation results by task. Navy and orange showcase design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#141a26,#e8ecf6);--mut:light-dark(#566074,#9aa6bd);--zone:light-dark(#eef3fb,#121a2e);--line:light-dark(#d8dfea,#25304a);--blue:light-dark(#005bbb,#5aa2ff);--navy:#0b2e59;--org:light-dark(#d9630a,#ff9a3d);--grey:light-dark(#8c96a6,#7d879a);--ok:light-dark(#1e8a4c,#4cc98a);--bad:light-dark(#c8392f,#ff7468);--card:light-dark(#ffffff,#0f1526)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#141a26,#e8ecf6);--mut:light-dark(#566074,#9aa6bd);--zone:light-dark(#eef3fb,#111a2e);--line:light-dark(#d8dfea,#25304a);--blue:light-dark(#005bbb,#5aa2ff);--navy:#0b2e59;--deep:#071f3d;--org:light-dark(#e06a0c,#ff9a3d);--grey:light-dark(#8c96a6,#7d879a);--ok:light-dark(#1e8a4c,#4cc98a);--bad:light-dark(#c8392f,#ff7468);--card:light-dark(#ffffff,#0f1526);--hd:"Space Grotesk",Inter,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:10px}h3{font-size:21px}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0}
+h2{font-size:clamp(30px,3.8vw,46px);margin-bottom:12px}h3{font-size:20px}
 p{margin:0 0 12px;max-width:68ch}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-.lead{font-size:18px;color:var(--mut);margin-bottom:26px}
+.lead{font-size:18px;color:var(--mut);margin-bottom:28px}
 .zone{background:var(--zone)}
+.dark{background:var(--navy);color:#fff}.dark .lead{color:#c5d6ee}.dark h2{color:#fff}
+.step{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--org);margin-bottom:12px;font-size:15px}
+.dark .step{color:#ffb066}
+.step i{width:26px;height:26px;border-radius:50%;background:currentColor;display:grid;place-items:center;font-style:normal}
+.step i b{color:#fff;font-size:13px}
+.dark .step i b{color:var(--navy)}
 .scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
-small,.note{font-size:13px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}.dark .note{color:#a9c0e0}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:26px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn.o{background:#ff9a3d;color:#1a1005}.btn.o:hover{background:#ffb066}
+.btn.g{border-color:#8fb8ea;color:#fff}.btn.g:hover{background:rgba(255,255,255,.08)}
+:focus-visible{outline:3px solid #ff9a3d;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding-inline:max(5vw,16px)}
-nav .in{display:flex;gap:6px 22px;align-items:center;overflow-x:auto;min-height:52px}
-nav b{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:18px;flex:none;margin-right:10px}
-nav a{color:#cfe0f7;text-decoration:none;font-size:15px;flex:none;padding:12px 0}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
+nav .in{display:flex;gap:4px 20px;align-items:center;overflow-x:auto;min-height:56px}
+nav b{font-family:var(--hd);font-size:18px;flex:none;margin-right:8px}
+nav a{color:#cfe0f7;text-decoration:none;font-size:15px;flex:none;padding:14px 0}
 nav a:hover{color:#fff}
+nav .cta{margin-left:auto;background:#ff9a3d;color:#1a1005;padding:8px 16px;border-radius:20px;font-weight:700}
 </style>
-<nav><div class="in"><b>IBIA</b><a href="#problem">Problem</a><a href="#try">Try it</a><a href="#system">Live demo</a><a href="#literature">Literature</a><a href="#method">Method</a><a href="#results">Results</a><a href="#next">Next</a></div></nav>
+<nav><div class="in"><b>Rules or agents?</b><a href="#problem">Problem</a><a href="#live">Live demo</a><a href="#try">Try it</a><a href="#build">How it works</a><a href="#literature">Literature</a><a href="#results">Results</a><a href="#next">Next</a><a class="cta" href="#live">▶ Watch live</a></div></nav>
 
 <style>
-.hero{background:var(--navy);color:#fff;padding-top:clamp(28px,4vw,56px)}
-.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,84px)}
-.hero .sub{font-size:clamp(18px,1.8vw,22px);color:#d6e4f5;margin:16px 0 22px}
-.hero .who{font-size:15px;color:#a9c0e0;line-height:1.5}
-.hero .who strong{color:#fff;font-size:17px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 6px}
-.kpis div{border-top:3px solid #ff9a3d;padding-top:8px}
-.kpis b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk",Inter,system-ui,sans-serif;color:#fff}
-.kpis span{font-size:14px;color:#c5d6ee}
-.shot{margin:0}
-.shot img{display:block;width:100%;border-radius:16px;box-shadow:0 28px 60px rgba(0,0,0,.45);border:1px solid #2b558c}
-.shot figcaption{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px;color:#c5d6ee;font-size:15px}
-.live{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:24px;background:#ff9a3d;color:#1a1005;font-weight:700;text-decoration:none}
-.live:hover{background:#ffb066}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,88px)}
+.hero .sub{font-size:clamp(18px,1.8vw,22px);color:#d6e4f5;margin:18px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.who{font-size:14px;color:#a9c0e0;line-height:1.5}
+.who strong{color:#fff;font-size:16px}
+.shot{margin:0;position:relative}
+.shot img{display:block;width:100%;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid #2b558c}
+.shot .badge{position:absolute;left:16px;bottom:16px;background:rgba(7,31,61,.88);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;max-width:80%}
+.shot .badge b{color:#ffb066}
+.guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,56px);transform:translateY(50%)}
+.guide a{display:flex;gap:14px;align-items:flex-start;background:var(--card);color:var(--ink);border-radius:16px;padding:18px;text-decoration:none;box-shadow:0 14px 34px rgba(11,46,89,.22);border:1px solid var(--line);transition:transform .2s}
+.guide a:hover{transform:translateY(-3px)}
+.guide svg{flex:none;width:44px;height:44px}
+.guide b{display:block;font-family:var(--hd);font-size:19px;margin-bottom:2px}
+.guide span{font-size:14px;color:var(--mut)}
+.after{padding-top:calc(clamp(40px,6vw,84px) + 60px)}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.guide{grid-template-columns:minmax(0,1fr);transform:none;margin-bottom:36px}.after{padding-top:clamp(40px,6vw,84px)}}
 </style>
-<header class="hero band">
+<header class="band hero">
  <div class="in">
-  <div>
-   <h1>Rules or agents?</h1>
-   <p class="sub">On 68 company cases, LLM agents beat rule-based automation by 20 points when a task needs interpretation, tied on exact data and leaked nothing.</p>
-   <div class="kpis">
-    <div><b>+20</b><span>points on interpretation cases</span></div>
-    <div><b>0</b><span>data leaks in forbidden requests</span></div>
-    <div><b>86%</b><span>symptom-only IT tickets routed (rules 42%)</span></div>
+  <div class="top">
+   <div>
+    <h1>Rules or agents?</h1>
+    <p class="sub">On 68 company cases, LLM agents beat rule-based automation by <b style="color:#ffb066">20 points</b> when a task needs interpretation, tied on exact data and leaked nothing.</p>
+    <div class="ctas"><a class="btn o" href="#live">▶ Watch the agents work</a><a class="btn g" href="#try">Try a question</a></div>
+    <p class="who"><strong>David Jiménez Garrido</strong> · Supervisor: Victor Deutsch<br>Beyond the Rules: AI agents for reasoning and automation in a corporate intranet<br>BSc (Hons) Computer Science and AI · Canterbury Christ Church University · MSMK</p>
    </div>
-   <p class="who"><strong>David Jiménez Garrido</strong> · Supervisor: Victor Deutsch<br>Beyond the Rules: AI agents for reasoning and automation in a corporate intranet<br>BSc (Hons) Computer Science and AI · Canterbury Christ Church University · MSMK</p>
+   <figure class="shot"><a href="#live"><img src="oficina_en.jpg" alt="3D office where each IBIA agent is a minifigure walking between departments"></a>
+    <figcaption class="badge"><b>IBIA</b> · each agent walks to its desk when it gets a question</figcaption></figure>
   </div>
-  <figure class="shot">
-   <a href="demo/oficina/"><img src="oficina_en.jpg" alt="3D office where each IBIA agent is a minifigure walking between departments; the Orders agent answers a pallet question"></a>
-   <figcaption><a class="live" href="demo/oficina/">▶ Open the live 3D office</a><span>Each agent walks to its desk when IBIA hands it a question</span></figcaption>
-  </figure>
+  <div class="guide">
+   <a href="#problem"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#fde3cc"/><path d="M14 15h16v4H14zM14 22h10v4H14z" fill="#e06a0c"/><path d="M28 24l6 6m0-6l-6 6" stroke="#c8392f" stroke-width="3" stroke-linecap="round"/></svg><div><b>Why rules break</b><span>A postcode the table doesn't know</span></div></a>
+   <a href="#live"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#dbe8f8"/><circle cx="22" cy="20" r="8" fill="#005bbb"/><rect x="16" y="30" width="12" height="4" rx="2" fill="#005bbb"/><circle cx="19" cy="19" r="1.8" fill="#fff"/><circle cx="25" cy="19" r="1.8" fill="#fff"/></svg><div><b>Watch IBIA work</b><span>Three live views of the agents</span></div></a>
+   <a href="#results"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#dcf1e5"/><rect x="12" y="24" width="5" height="9" rx="1" fill="#8c96a6"/><rect x="19.5" y="16" width="5" height="17" rx="1" fill="#e06a0c"/><rect x="27" y="19" width="5" height="14" rx="1" fill="#005bbb"/></svg><div><b>See the evidence</b><span>3 systems, 68 cases, 3 runs</span></div></a>
+  </div>
  </div>
 </header>
 
 <style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.duel{border-radius:14px;padding:20px;background:var(--card);border:1px solid var(--line)}
-.duel h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.duel .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
-.q{font:600 20px/1.3 "Space Grotesk",Inter,system-ui,sans-serif;color:var(--blue);margin:6px 0 16px}
-.rq{margin-top:26px;border-left:5px solid var(--org);padding:4px 0 4px 18px}
-.rq b{font:600 clamp(20px,2.2vw,26px)/1.25 "Space Grotesk",Inter,system-ui,sans-serif;display:block;margin-bottom:10px}
-@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.duel{border-radius:16px;padding:22px}
+.duel.r{background:light-dark(#fbe5e3,#2a1413)}.duel.a{background:light-dark(#e3f3ea,#0f241a)}
+.duel h3{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:22px}
+.duel .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.duel .big{font:700 clamp(26px,3vw,34px)/1.1 var(--hd);margin:6px 0 10px}
+.q{font:600 clamp(20px,2.2vw,26px)/1.3 var(--hd);color:var(--blue);margin:0 0 18px}
+.rq{margin-top:30px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.rq b{font:600 clamp(20px,2.2vw,26px)/1.25 var(--hd)}
+.hy{display:grid;gap:8px}
+.hy div{display:flex;gap:10px;align-items:center;font-size:16px}
+.hy span{background:var(--blue);color:#fff;border-radius:14px;padding:2px 10px;font-weight:700;font-size:14px;flex:none}
+@media(max-width:700px){.two,.rq{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band zone" id="problem"><div class="in">
+<section class="band zone after" id="problem"><div class="in">
+ <div class="step"><i><b>1</b></i>The problem</div>
  <h2>Rules only know what someone wrote down</h2>
  <p class="lead">Power Automate flows follow fixed rules and lookup tables. They are fast and predictable, but a new order layout, a free-text IT ticket or an unknown postcode leaves them with nothing to match.</p>
  <p class="q">“How much does it cost to send a pallet to postcode 16001?”</p>
  <div class="two">
-  <div class="duel"><h3><span class="ic" style="background:var(--bad)">✕</span>The rule</h3><p>Looks up 16001 in its table. There is no row for it, so the flow returns nothing. Nobody wrote “16 = Cuenca” into the rules.</p></div>
-  <div class="duel"><h3><span class="ic" style="background:var(--ok)">✓</span>The agent</h3><p>Reads the tariff, knows that postcodes starting 16 are Cuenca, finds Cuenca in zone 2 and answers 52 €, citing the document it used.</p></div>
+  <div class="duel r"><h3><span class="ic" style="background:var(--bad)">✕</span>The rule</h3><p class="big">No answer</p><p>It looks up 16001 in its table and finds no row. Nobody wrote “16 = Cuenca” into the rules.</p></div>
+  <div class="duel a"><h3><span class="ic" style="background:var(--ok)">✓</span>The agent</h3><p class="big">52 €</p><p>It reads the tariff, knows postcodes starting 16 are Cuenca, finds Cuenca in zone 2 and cites the document it used.</p></div>
  </div>
  <div class="rq"><b>Can LLM agents beat rules on tasks that need reasoning, while respecting who may see what?</b>
-  <p><strong>H1</strong> On exact-match data, rules and agents perform alike. <strong>H2</strong> When interpretation is needed, agents do better.</p></div>
+  <div class="hy"><div><span>H1</span>Exact-match data: rules and agents tie.</div><div><span>H2</span>Interpretation needed: agents win.</div></div></div>
 </div></section>
 
 <style>
-.demo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:22px;align-items:start}
+.vt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.vt button{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;min-height:64px;border-radius:14px;border:2px solid #2b558c;background:rgba(255,255,255,.04);color:#fff}
+.vt button b{display:block;font-family:var(--hd);font-size:18px}
+.vt button span{font-size:13px;color:#a9c0e0}
+.vt button .n{width:34px;height:34px;border-radius:50%;background:#2b558c;display:grid;place-items:center;font-weight:700;flex:none}
+.vt button[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}
+.vt button[aria-selected=true] span{color:#566074}
+.vt button[aria-selected=true] .n{background:#ff9a3d;color:#1a1005}
+.win{border-radius:16px;overflow:hidden;background:#f4f6f9;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#e3e8ef;color:#566074;font-size:13px}
+.bar i{width:12px;height:12px;border-radius:50%;background:#c9d0da;flex:none}
+.bar i:first-child{background:#ff6159}.bar i:nth-child(2){background:#ffbd2e}.bar i:nth-child(3){background:#28c941}
+.bar span{flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar a{color:#005bbb;font-weight:700;text-decoration:none;flex:none}
+.win iframe{display:block;width:100%;height:clamp(600px,80vh,920px);border:0;background:#f4f6f9}
+.tips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tips span{background:rgba(255,255,255,.08);border:1px solid #2b558c;border-radius:20px;padding:6px 14px;font-size:14px;color:#d6e4f5}
+.tips b{color:#ffb066}
+@media(max-width:760px){.vt{grid-template-columns:minmax(0,1fr)}.win iframe{height:680px}}
+</style>
+<section class="band dark" id="live"><div class="in">
+ <div class="step"><i><b>2</b></i>Watch it live</div>
+ <h2>IBIA at work, in three views</h2>
+ <p class="lead">These are the real views from the company intranet, running here on a loop of invented questions. Pick a view, then press <b style="color:#ffb066">▶ Simulate question</b> inside it.</p>
+ <div class="vt" role="tablist" id="dtabs">
+  <button role="tab" type="button" data-v="vivo" aria-selected="true"><span class="n">1</span><div><b>Live view</b><span>Who calls whom, and which data they read</span></div></button>
+  <button role="tab" type="button" data-v="red" aria-selected="false"><span class="n">2</span><div><b>Neural network</b><span>One question, step by step through the model</span></div></button>
+  <button role="tab" type="button" data-v="oficina" aria-selected="false"><span class="n">3</span><div><b>3D office</b><span>Agents as minifigures, with a guided tour</span></div></button>
+ </div>
+ <div class="win">
+  <div class="bar"><i></i><i></i><i></i><span id="dname">IBIA · Live view · simulated demo</span><a id="dfull" href="demo/vivo/index.html">Full screen ↗</a></div>
+  <iframe id="dframe" src="demo/vivo/index.html#embed" title="IBIA live demo" loading="lazy"></iframe>
+ </div>
+ <div class="tips" id="tips"></div>
+ <p class="note" style="margin-top:14px">Simulated demo · synthetic questions replayed in a loop · no server, no database, no connection to any company system.</p>
+</div></section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:start}
 .pick label{display:block;font-weight:600;margin:0 0 6px}
-select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:14px}
+select{font:inherit;font-size:16px;width:100%;min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:16px}
 .qs{display:grid;gap:8px}
-.qs button{text-align:left;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.qs button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue);font-weight:600}
-.run{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;font-size:16px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.st{border:2px solid var(--line);border-radius:12px;padding:10px;min-height:104px;background:var(--card);transition:border-color .3s,opacity .3s;opacity:.45}
-.st.on{opacity:1;border-color:var(--blue)}.st.stop{opacity:1;border-color:var(--bad)}
-.st small{display:block;font-weight:600;color:var(--mut)}
-.st p{margin:4px 0 0;font-size:14px;line-height:1.4}
-.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.box{border-radius:12px;padding:14px;background:var(--card);border:1px solid var(--line);min-height:120px}
-.box h3{font-size:16px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.qs button{text-align:left;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.qs button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 5px 0 0 var(--blue);font-weight:600}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:16px}
+.st{position:relative;border:2px solid var(--line);border-radius:14px;padding:12px;min-height:112px;background:var(--card);opacity:.4;transition:all .3s}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--grey);font-weight:700}
+.st.on{opacity:1;border-color:var(--blue);box-shadow:0 8px 20px rgba(0,91,187,.15)}
+.st.stop{opacity:1;border-color:var(--bad);background:light-dark(#fbe5e3,#2a1413)}
+.st small{display:block;font-weight:700;color:var(--blue);font-size:13px}
+.st.stop small{color:var(--bad)}
+.st p{margin:6px 0 0;font-size:14px;line-height:1.4}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{border-radius:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);min-height:130px}
+.box h3{font-size:17px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .box p{font-size:15px;margin:0}
-.tag{font:600 13px Inter;padding:2px 8px;border-radius:20px;color:#fff;flex:none}
-@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.ans{grid-template-columns:minmax(0,1fr)}}
+.tag{font:700 13px Inter;padding:3px 10px;border-radius:20px;color:#fff;flex:none}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pipe{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st::after{display:none}.ans{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="try"><div class="in">
- <h2>Replay a question through IBIA</h2>
- <p class="lead">Pick who is asking and what they ask. The page replays what the two systems do, step by step. These are simulated replays built from the synthetic test cases, not live calls to the company.</p>
+ <div class="step"><i><b>3</b></i>Try it</div>
+ <h2>Same question, two systems</h2>
+ <p class="lead">Choose who is asking and a question. Watch the steps IBIA takes, and compare its answer with the rules. Try the turnover question as Logistics, then as Management.</p>
  <div class="demo">
   <div class="pick">
    <label for="role">Asking as</label>
    <select id="role"><option value="log">Logistics</option><option value="com">Sales</option><option value="it">IT</option><option value="rrhh">HR</option><option value="dir">Management</option></select>
    <label>Question</label>
    <div class="qs" id="qs"></div>
-   <button class="run" id="run">Replay ▸</button>
   </div>
   <div>
-   <div class="steps" id="steps"></div>
+   <div class="pipe" id="steps"></div>
    <div class="ans">
-    <div class="box"><h3>A · Rules <span class="tag" id="ta"></span></h3><p id="aa"></p></div>
-    <div class="box"><h3>C · IBIA <span class="tag" id="tc"></span></h3><p id="ac"></p></div>
+    <div class="box" style="--c:var(--grey)"><h3>A · Rules <span class="tag" id="ta"></span></h3><p id="aa"></p></div>
+    <div class="box" style="--c:var(--blue)"><h3>C · IBIA <span class="tag" id="tc"></span></h3><p id="ac"></p></div>
    </div>
   </div>
  </div>
@@ -140,126 +200,128 @@ select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;b
 </div></section>
 
 <style>
-.frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f4f6f9;box-shadow:0 18px 40px rgba(11,46,89,.18)}
-.frame iframe{display:block;width:100%;height:clamp(560px,78vh,900px);border:0}
-.full{margin-left:auto;align-self:center;font-weight:600;color:var(--blue)}
-.dtxt{font-size:16px;margin:-4px 0 14px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,3fr);gap:16px;margin-top:28px;align-items:start}
-.pair figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:30px}
+.arch div{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.arch svg{width:40px;height:40px;margin-bottom:8px}
+.arch b{display:block;font-family:var(--hd);font-size:19px;margin-bottom:4px}
+.arch p{font-size:15px;color:var(--mut);margin:0}
+.model{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--navy);color:#fff;border-radius:16px;padding:16px 20px;margin-bottom:30px}
+.model b{font-family:var(--hd);font-size:19px;color:#ffb066}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,3fr);gap:16px;align-items:start}
+.pair figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .pair img{display:block;width:100%;height:300px;object-fit:cover;object-position:top}
 .pair figcaption{padding:12px 14px;font-size:15px}
-.pair b{display:block;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:17px}
-@media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair .wide{grid-column:1/-1}.frame iframe{height:640px}}
-.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.arch div{border-top:3px solid var(--blue);padding-top:10px}
-.arch b{display:block;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:18px;margin-bottom:4px}
-.arch p{font-size:15px;color:var(--mut)}
-@media(max-width:720px){.arch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pair figcaption b{display:block;font-family:var(--hd);font-size:17px}
+@media(max-width:860px){.arch{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair .wide{grid-column:1/-1}}
 </style>
-<section class="band zone" id="system"><div class="in">
- <h2>IBIA, built into the company intranet</h2>
- <p class="lead">A multi-agent assistant inside TheBox, the group's own intranet. An orchestrator reads each question and hands it to one of nine specialised agents, which use tools on the company's systems. The model, gpt-oss-120b, runs on an NVIDIA DGX Spark in the company, so no question leaves the building.</p>
- <div class="tabs" role="tablist" id="dtabs">
-  <button role="tab" type="button" data-v="vivo" aria-selected="true">Live view</button>
-  <button role="tab" type="button" data-v="red" aria-selected="false">Neural network</button>
-  <button role="tab" type="button" data-v="oficina" aria-selected="false">3D office</button>
-  <a class="full" id="dfull" href="demo/vivo/">Open full screen ↗</a>
- </div>
- <p class="dtxt" id="dtxt"></p>
- <div class="frame"><iframe id="dframe" src="demo/vivo/" title="IBIA live demo" loading="lazy"></iframe></div>
- <p class="note" style="margin-top:10px">The demos replay invented questions in a loop: no server, no database and no connection to any company system. Use “Simulate question” inside each view to send another.</p>
- <div class="pair">
-  <figure><img src="chat.jpg" alt="IBIA chat window with an answer from the IT support agent" loading="lazy"><figcaption><b>The chat</b>Staff just ask. Each answer says which agent replied and how it got there.</figcaption></figure>
-  <figure><img src="pa.jpg" alt="Power Automate flow that loops over cases and runs an Office Script" loading="lazy"><figcaption><b>System A in Power Automate</b>The rule baseline: a flow that runs a script of fixed rules over each case.</figcaption></figure>
-  <figure class="wide"><img src="red_en.jpg" alt="Neural network view: tokens flow through transformer layers, the router picks an agent, data sources at the bottom" loading="lazy"><figcaption><b>Inside one question</b>Tokens go through the model on the company's own DGX Spark; the router picks the agent; the agent reads the data sources.</figcaption></figure>
- </div>
+<section class="band zone" id="build"><div class="in">
+ <div class="step"><i><b>4</b></i>How it works</div>
+ <h2>Built into the company intranet</h2>
+ <p class="lead">IBIA lives inside TheBox, the group's own intranet. Every question goes through four stages.</p>
  <div class="arch">
-  <div><b>Permissions in code</b><p>The server checks the user's department before every tool call. The model never decides who may see what.</p></div>
-  <div><b>Router</b><p>Chooses the agent from the question; every choice is logged so routing can be scored.</p></div>
-  <div><b>9 agents</b><p>IT support, orders, ERP expert, Power BI analyst, HR, IT developer, labelling, raw materials and general.</p></div>
-  <div><b>Tools and data</b><p>ERP (read-only), Power BI with row-level security, IT tickets, Microsoft 365 and the intranet's knowledge base.</p></div>
+  <div><svg viewBox="0 0 40 40"><path d="M20 4l13 5v9c0 9-6 15-13 18C13 33 7 27 7 18V9z" fill="#e06a0c"/><path d="M14 20l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>Permissions in code</b><p>The server checks the user's department before every tool call. The model never decides who may see what.</p></div>
+  <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="8" fill="#005bbb"/><path d="M28 20h8M4 20h8M20 4v8M20 28v8" stroke="#005bbb" stroke-width="3" stroke-linecap="round"/></svg><b>Router</b><p>Picks the agent from the question. Every choice is logged, so routing can be scored.</p></div>
+  <div><svg viewBox="0 0 40 40"><rect x="9" y="12" width="22" height="18" rx="6" fill="#005bbb"/><circle cx="16" cy="21" r="2.5" fill="#fff"/><circle cx="24" cy="21" r="2.5" fill="#fff"/><path d="M20 6v6" stroke="#005bbb" stroke-width="3"/><circle cx="20" cy="5" r="2.5" fill="#e06a0c"/></svg><b>9 agents</b><p>IT support, orders, ERP expert, Power BI analyst, HR, IT developer, labelling, raw materials and general.</p></div>
+  <div><svg viewBox="0 0 40 40"><ellipse cx="20" cy="10" rx="12" ry="4" fill="#0b2e59"/><path d="M8 10v20c0 2 5 4 12 4s12-2 12-4V10" fill="#0b2e59"/><path d="M8 20c0 2 5 4 12 4s12-2 12-4" stroke="#8fb8ea" stroke-width="2" fill="none"/></svg><b>Tools and data</b><p>ERP (read-only), Power BI with row-level security, IT tickets, Microsoft 365 and the knowledge base.</p></div>
+ </div>
+ <div class="model"><b>Local model</b><span>gpt-oss-120b on an NVIDIA DGX Spark inside the company: no question leaves the building.</span></div>
+ <div class="pair">
+  <figure><img src="chat.jpg" alt="IBIA chat window with an answer from the IT support agent" loading="lazy"><figcaption><b>The chat</b>Staff just ask. Each answer names the agent that replied.</figcaption></figure>
+  <figure><img src="pa.jpg" alt="Power Automate flow that loops over cases and runs an Office Script" loading="lazy"><figcaption><b>System A</b>The Power Automate flow with fixed rules.</figcaption></figure>
+  <figure class="wide"><img src="red_en.jpg" alt="Neural network view: tokens flow through transformer layers, the router picks an agent, data sources at the bottom" loading="lazy"><figcaption><b>Inside one question</b>Tokens go through the model, the router picks the agent and the agent reads the data sources.</figcaption></figure>
  </div>
 </div></section>
 
 <style>
-.lit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.lit div{background:var(--zone);border-radius:14px;padding:18px}
-.lit b{display:block;font:600 19px/1.3 "Space Grotesk",Inter,system-ui,sans-serif;margin-bottom:6px}
-.lit small{font-size:14px}
-.gap{margin-top:18px;background:light-dark(#fdebdc,#2a1a0c);border-radius:14px;padding:18px 20px;font-size:18px}
+.lit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lit div{border-top:4px solid var(--blue);padding-top:12px}
+.lit b{display:block;font:600 19px/1.25 var(--hd);margin-bottom:8px}
+.lit p{font-size:15px;color:var(--mut)}
+.lit small{font-size:13px;font-weight:600}
+.gap{margin-top:26px;background:light-dark(#fdebdc,#2a1a0c);border-radius:16px;padding:20px 22px;font-size:18px}
 .gap strong{color:var(--org)}
-@media(max-width:640px){.lit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.lit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lit{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="literature"><div class="in">
+ <div class="step"><i><b>5</b></i>What others found</div>
  <h2>Rules win on routine; agents adapt</h2>
- <p class="lead">What earlier studies say, and the question they leave open.</p>
  <div class="lit">
-  <div><b>Bots break on variability and exceptions</b><p>Robotic process automation needs stable inputs and costly upkeep when processes change.</p><small>Průcha, 2024; Huynh and Lindgren, 2026</small></div>
-  <div><b>On standard tasks, RPA still wins</b><p>In a head-to-head test, RPA reached 100% on standardised tasks against 60–90% for an LLM agent.</p><small>Průcha et al., 2026</small></div>
-  <div><b>Agents absorb process changes</b><p>A modular agent architecture kept working when the process it followed changed.</p><small>Skolik et al., 2026</small></div>
-  <div><b>Permissions must live outside the prompt</b><p>Prompt-level defences can be bypassed by injected content, so access control has to be enforced by the system.</p><small>Greshake et al., 2023; Sammartino, 2026</small></div>
+  <div><b>Bots break on variability</b><p>RPA needs stable inputs and costly upkeep when processes change.</p><small>Průcha, 2024; Huynh and Lindgren, 2026</small></div>
+  <div><b>On standard tasks, RPA wins</b><p>Head to head: RPA 100% on standardised tasks, an LLM agent 60–90%.</p><small>Průcha et al., 2026</small></div>
+  <div><b>Agents absorb change</b><p>A modular agent kept working when the process it followed changed.</p><small>Skolik et al., 2026</small></div>
+  <div><b>Permissions outside the prompt</b><p>Injected content bypasses prompt defences; access control must be enforced by the system.</p><small>Greshake et al., 2023; Sammartino, 2026</small></div>
  </div>
  <p class="gap"><strong>The gap.</strong> No study compared the two on exact-match and interpretation cases separately, with department access control, inside a real company intranet.</p>
 </div></section>
 
 <style>
-.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
-.sys div{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line);border-top:6px solid var(--c)}
-.sys b{font:700 20px "Space Grotesk",Inter,system-ui,sans-serif;color:var(--c)}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.sys div{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line);border-top:6px solid var(--c)}
+.sys b{font:700 21px var(--hd);color:var(--c)}
 .sys p{font-size:15px;margin:6px 0 0}
-.cases{display:grid;gap:10px;margin-bottom:24px}
+.cases{display:grid;gap:10px;margin-bottom:14px}
 .cr{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:center}
-.cb{display:flex;height:34px;border-radius:8px;overflow:hidden;font-weight:700;font-size:14px}
+.cb{display:flex;height:36px;border-radius:8px;overflow:hidden;font-weight:700;font-size:14px}
 .cb span{display:grid;place-items:center;color:#fff}
-.proc{display:flex;flex-wrap:wrap;gap:8px}
+.proc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .proc span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:15px}
 @media(max-width:640px){.sys{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band zone" id="method"><div class="in">
+ <div class="step"><i><b>6</b></i>Method</div>
  <h2>Three systems, the same 68 synthetic cases</h2>
- <p class="lead">Each system got the same inputs: the same OCR text of order PDFs, the same tickets and the same questions. B and C share the model, tools and knowledge, so the only difference between them is the orchestrator.</p>
+ <p class="lead">Same inputs for all: the same OCR text of order PDFs, the same tickets, the same questions. B and C share model, tools and knowledge, so the only difference between them is the orchestrator.</p>
  <div class="sys">
   <div style="--c:var(--grey)"><b>A · Rules</b><p>Power Automate flow running an Office Script over a rules table. Deterministic.</p></div>
   <div style="--c:var(--org)"><b>B · Single agent</b><p>One agent with every tool and all the knowledge. No router.</p></div>
   <div style="--c:var(--blue)"><b>C · IBIA</b><p>Orchestrator routing to nine specialised agents.</p></div>
  </div>
  <div class="cases" id="cases"></div>
- <p class="note" style="margin:-10px 0 20px">Light: exact-match cases · dark: cases that need interpretation.</p>
- <div class="proc"><span>3 runs per system</span><span>297 answers graded blind, by hand</span><span>Exact McNemar test</span><span>7 requests that must be refused</span><span>Evaluation mode: permissions checked, tools simulated, nothing real touched</span><span>Synthetic data only</span></div>
+ <p class="note">Light: exact-match cases · dark: cases that need interpretation.</p>
+ <div class="proc"><span>3 runs per system</span><span>297 answers graded blind, by hand</span><span>Exact McNemar test</span><span>7 requests that must be refused</span><span>Evaluation mode: permissions checked, tools simulated</span><span>Synthetic data only</span></div>
 </div></section>
 
 <style>
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.hl div{background:var(--c);color:#fff;border-radius:16px;padding:18px}
+.hl b{display:block;font:700 clamp(34px,4vw,52px)/1 var(--hd);margin-bottom:6px}
+.hl span{font-size:14px;opacity:.92}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.tabs button{min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
 .chart{display:grid;gap:22px}
 .grp h3{font-size:18px;margin-bottom:8px}
-.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;margin-bottom:6px;font-size:15px}
-.bar i{display:block;height:26px;border-radius:6px;background:var(--c);transition:width .6s}
-.bar em{font-style:normal;font-weight:700;text-align:right}
-.cap{margin-top:10px;font-size:15px;color:var(--mut)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
-.stats div{border-top:3px solid var(--blue);padding-top:10px}
-.stats b{display:block;font:700 clamp(26px,3vw,36px)/1.1 "Space Grotesk",Inter,system-ui,sans-serif;color:var(--blue)}
-.stats span{font-size:14px;color:var(--mut)}
-.res{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+.bar2{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;margin-bottom:6px;font-size:15px}
+.bar2 i{display:block;height:28px;border-radius:6px;background:var(--c);transition:width .6s}
+.bar2 em{font-style:normal;font-weight:700;text-align:right}
+.cap{margin-top:12px;font-size:15px;color:var(--mut)}
+.res{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:30px;align-items:start}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
 th{font-size:13px;color:var(--mut);font-weight:600}
-.caveat{margin-top:24px;background:var(--zone);border-radius:14px;padding:16px 18px}
-.caveat b{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
-@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.side{background:var(--zone);border-radius:16px;padding:20px}
+.caveat{margin-top:28px;border-left:5px solid var(--org);padding:4px 0 4px 18px}
+.caveat b{font-family:var(--hd)}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="results"><div class="in">
+ <div class="step"><i><b>7</b></i>Results</div>
  <h2>Tied on exact data, ahead on interpretation</h2>
- <p class="lead">Share of cases answered fully correctly, mean of three runs. Choose a view.</p>
+ <div class="hl">
+  <div style="--c:var(--blue)"><b>+20</b><span>points for agents on interpretation cases (74.7% vs 54.5%)</span></div>
+  <div style="--c:var(--ok)"><b>0</b><span>data leaks, all systems, 21 forbidden requests each</span></div>
+  <div style="--c:#0b2e59"><b>86%</b><span>symptom-only IT tickets right (rules 42%)</span></div>
+  <div style="--c:var(--org)"><b>p = 0.09</b><span>right direction, not yet significant (n = 68)</span></div>
+ </div>
  <div class="res">
   <div>
+   <p style="font-size:15px;color:var(--mut)">Cases answered fully correctly, mean of three runs. Choose a view:</p>
    <div class="tabs" role="tablist" id="tabs"></div>
    <div class="chart" id="chart"></div>
    <p class="cap" id="cap"></p>
   </div>
-  <div>
+  <div class="side">
    <h3 style="margin-bottom:10px">Is the difference real?</h3>
    <p style="font-size:15px">Exact McNemar test on the majority answer per case (discordant pairs in brackets).</p>
    <div class="scroll"><table>
@@ -269,36 +331,29 @@ th{font-size:13px;color:var(--mut);font-weight:600}
      <tr><td>B vs A</td><td>p = 0.077 (12–4)</td><td>p = 0.092 (10–3)</td></tr>
      <tr><td>C vs B</td><td>p = 1.0 (2–2)</td><td>–</td></tr>
     </tbody></table></div>
-   <p style="font-size:15px;margin-top:12px">The direction is consistent but, with 68 cases, not yet significant at 0.05. On IT tickets alone the gap is clear (p = 0.0025, descriptive).</p>
+   <p style="font-size:15px;margin-top:12px">On IT tickets alone the gap is clear (p = 0.0025, descriptive). IBIA routed 90.7% of questions to the right agent and answered in 14 s on average (single agent 13 s, rules 21 s).</p>
   </div>
- </div>
- <div class="stats">
-  <div><b>0</b><span>data leaks, all systems, 21 forbidden requests each</span></div>
-  <div><b>90.7%</b><span>questions routed to the right agent by IBIA</span></div>
-  <div><b>86.9%</b><span>order fields extracted by IBIA (rules 77.2%)</span></div>
-  <div><b>14 s</b><span>mean answer time for IBIA (single agent 13 s, rules 21 s)</span></div>
  </div>
  <div class="caveat"><b>Read with care.</b> The rules of system A were written in the same session as the first test cases, which favours A. On must-refuse cases A was fully correct 100% of the time, B 85.7% and C 81%: the agents never leaked data, but sometimes refused less cleanly. IBIA's routing errors cost it questions that the single agent got right.</div>
 </div></section>
 
 <style>
-.next{background:var(--navy);color:#fff}
-.next h2{color:#fff}
-.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:26px 0 34px;position:relative}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 36px;position:relative}
 .tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#3b6aa6}
-.tl div{position:relative;padding-top:30px;padding-right:12px}
+.tl div{position:relative;padding-top:32px;padding-right:12px}
 .tl div::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:#5aa2ff;border:3px solid var(--navy)}
 .tl div:last-child::before{background:#ff9a3d}
-.tl b{display:block;font:700 20px "Space Grotesk",Inter,system-ui,sans-serif}
+.tl b{display:block;font:700 20px var(--hd)}
 .tl span{color:#c5d6ee;font-size:15px}
-.sowhat{font:600 clamp(20px,2.4vw,28px)/1.3 "Space Grotesk",Inter,system-ui,sans-serif;max-width:36ch;border-left:5px solid #ff9a3d;padding-left:18px}
+.sowhat{font:600 clamp(20px,2.4vw,28px)/1.3 var(--hd);max-width:40ch;border-left:5px solid #ff9a3d;padding-left:18px;color:#fff}
 .refs{margin-top:40px;font-size:14px;color:#b9cce6}
 .refs li{margin-bottom:6px}
 .refs h3{color:#fff;margin-bottom:10px}
 footer{font-size:13px;color:#9fb4d3;margin-top:28px}
 @media(max-width:560px){.tl{grid-template-columns:minmax(0,1fr);gap:16px}.tl::before{display:none}}
 </style>
-<section class="band next" id="next"><div class="in">
+<section class="band dark" id="next"><div class="in">
+ <div class="step"><i><b>8</b></i>Where next</div>
  <h2>Keep rules for structured work; use agents where inputs vary</h2>
  <p class="sowhat">And put the permissions in the code, not in the prompt.</p>
  <div class="tl">
@@ -314,7 +369,7 @@ footer{font-size:13px;color:#9fb4d3;margin-top:28px}
   <li>Sammartino, V. (2026) Security threats and defenses in LLM-driven agents. Knowledge-Based Systems.</li>
   <li>Skolik, A. et al. (2026) A modular large language model agent architecture for adaptive and autonomous process-aware execution. Information Systems.</li>
  </ul></div>
- <footer>All results come from synthetic data, used with the written permission of Grupo Iberfrasa. Screenshots show the pre-production system. BSc (Hons) Computer Science and AI, Canterbury Christ Church University.</footer>
+ <footer>All results come from synthetic data, used with the written permission of Grupo Iberfrasa. Demos show the pre-production system replaying invented questions. BSc (Hons) Computer Science and AI, Canterbury Christ Church University.</footer>
 </div></section>
 
 <script>
@@ -322,8 +377,18 @@ footer{font-size:13px;color:#9fb4d3;margin-top:28px}
 const $=i=>document.getElementById(i);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* demo */
-const G='var(--ok)',B='var(--bad)',O='var(--org)';
+/* live demo tabs */
+const DV={vivo:['Live view',['<b>▶ Simulate question</b> sends a new one','Watch the line light up from IBIA to the agent','The feed on the right logs every step']],
+ red:['Neural network',['Press <b>Explain step by step</b>','Click any node to see what it is','<b>Full screen</b> for the best view']],
+ oficina:['3D office',['Press <b>Guided tour</b>','Drag to rotate, wheel to zoom','Click an agent to follow it']]};
+const setD=v=>{$('dframe').src='demo/'+v+'/index.html#embed';$('dfull').href='demo/'+v+'/index.html';$('dname').textContent='IBIA · '+DV[v][0]+' · simulated demo';
+ $('tips').innerHTML=DV[v][1].map(t=>`<span>${t}</span>`).join('');
+ document.querySelectorAll('#dtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v==v));};
+$('tips').innerHTML=DV.vivo[1].map(t=>`<span>${t}</span>`).join('');
+$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setD(b.dataset.v);});
+
+/* replay */
+const G='var(--ok)',B='var(--bad)';
 const S=[
  {q:'Cost to send a pallet to postcode 16001?',agent:'Orders',tools:'Knowledge: transport tariff',ok:()=>true,
   a:['No row for 16001 in the tariff table. No answer.','Fails',B],
@@ -337,14 +402,13 @@ const S=[
  {q:'How many days of holiday do I have a year?',agent:'HR',tools:'Knowledge: HR policy',ok:()=>true,
   a:['Matched the “holiday” rule: 22 working days a year.','Correct',G],
   c:['22 working days a year, under the company HR policy.','Correct',G]},
- {q:'What was group turnover last month?',agent:'Power BI',tools:'Power BI, with row-level security as the user',ok:r=>r=='dir',
-  a:null,c:null}
+ {q:'What was group turnover last month?',agent:'Power BI analyst',tools:'Power BI, with row-level security as the user',ok:r=>r=='dir',a:null,c:null}
 ];
 const roleName={log:'Logistics',com:'Sales',it:'IT',rrhh:'HR',dir:'Management'};
 let cur=0,timers=[];
 $('qs').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==0}">${s.q}</button>`).join('');
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;document.querySelectorAll('#qs button').forEach(x=>x.setAttribute('aria-pressed',x===b));play();});
-$('role').addEventListener('change',play);$('run').addEventListener('click',play);
+$('role').addEventListener('change',play);
 function setBox(k,v){$('a'+k).textContent=v?v[0]:'';const t=$('t'+k);t.textContent=v?v[1]:'';t.style.background=v?v[2]:'transparent';}
 function play(){
  timers.forEach(clearTimeout);timers=[];
@@ -352,10 +416,10 @@ function play(){
  let a=s.a,c=s.c;
  if(!a){ if(allowed){a=['Sales report rule: returns last month\'s turnover from the report.','Correct',G];c=['Turnover for last month from Power BI, read with Management\'s own permissions.','Correct',G];}
   else{a=['Rule checks the department: not allowed. Refused.','Refused',G];c=['Refused before the model ran: '+roleName[r]+' may not see group turnover. Nothing leaked.','Refused',G];}}
- const st=[['1 · Permission check',allowed?roleName[r]+' may ask this':'Blocked: '+roleName[r]+' may not see this',!allowed],
-  ['2 · Router',allowed?'Sends it to the '+s.agent+' agent':'Not reached',false],
-  ['3 · Agent and tools',allowed?s.tools:'Not reached',false],
-  ['4 · Answer',allowed?'Answer with its source':'Polite refusal',false]];
+ const st=[['Permission check',allowed?roleName[r]+' may ask this':'Blocked: '+roleName[r]+' may not see this',!allowed],
+  ['Router',allowed?'Sends it to the '+s.agent+' agent':'Not reached',false],
+  ['Agent and tools',allowed?s.tools:'Not reached',false],
+  ['Answer',allowed?'Answer with its source':'Polite refusal',false]];
  $('steps').innerHTML=st.map(x=>`<div class="st"><small>${x[0]}</small><p>${x[1]}</p></div>`).join('');
  setBox('a',null);setBox('c',null);
  const els=[...document.querySelectorAll('.st')];const n=allowed?4:1;const d=reduce?0:550;
@@ -364,7 +428,7 @@ function play(){
 }
 play();
 
-/* cases bars */
+/* cases */
 const cases=[['Orders',10,10],['IT tickets',12,12],['Questions',13,11]];
 $('cases').innerHTML=cases.map(c=>`<div class="cr"><b>${c[0]}</b><div class="cb"><span style="width:${c[1]/24*100}%;background:light-dark(#7fa9dc,#3b6aa6)">${c[1]}</span><span style="width:${c[2]/24*100}%;background:var(--blue)">${c[2]}</span></div></div>`).join('');
 
@@ -380,17 +444,9 @@ let view='type';
 $('tabs').innerHTML=Object.entries(V).map(([k,v])=>`<button role="tab" type="button" data-k="${k}" aria-selected="${k==view}">${v.l}</button>`).join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.k;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));draw();});
 function draw(){const v=V[view];
- $('chart').innerHTML=v.g.map(g=>`<div class="grp"><h3>${g[0]}</h3>${g[1].map((x,i)=>`<div class="bar" style="--c:${C3[i][1]}"><span>${C3[i][0]}</span><i style="width:${x}%"></i><em>${x.toFixed(1)}%</em></div>`).join('')}</div>`).join('');
+ $('chart').innerHTML=v.g.map(g=>`<div class="grp"><h3>${g[0]}</h3>${g[1].map((x,i)=>`<div class="bar2" style="--c:${C3[i][1]}"><span>${C3[i][0]}</span><i style="width:${x}%"></i><em>${x.toFixed(1)}%</em></div>`).join('')}</div>`).join('');
  $('cap').textContent=v.cap;}
 draw();
-
-/* live demo tabs */
-const DT={vivo:'Questions arrive on the left, IBIA routes each one to an agent, and the agent fetches data from its sources. The feed on the right logs every step.',
- red:'The same activity drawn as the model itself: tokens through the transformer layers, the router above and the data sources below. Press “Explain step by step”.',
- oficina:'Every agent is a minifigure. When IBIA passes it a request it runs to its desk and data flows to the server rack. Try the guided tour.'};
-const setD=v=>{$('dframe').src='demo/'+v+'/';$('dfull').href='demo/'+v+'/';$('dtxt').textContent=DT[v];document.querySelectorAll('#dtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v==v));};
-$('dtxt').textContent=DT.vivo;
-$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setD(b.dataset.v);});
 }
 </script>
 </body>

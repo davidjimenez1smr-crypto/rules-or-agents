@@ -372,3 +372,11 @@ html, body { margin: 0; background: #f3f5f8; }
 .ibia-areas a.activa { color: var(--azul); border-bottom-color: var(--azul); font-weight: 600; }
 .ibia-btn-discreto { font-size: 12.5px; padding: 5px 11px; }
 @media (max-width: 600px) { .ibia { padding: 12px 16px 32px; } .ibia-areas .ibia-areas-pend { margin-left: 0; } }
+
+/* public demo extras */
+.demo-volver{display:inline-flex!important;align-items:center;min-height:40px;padding:0 16px;border-radius:20px;background:#0057B8;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+.demo-volver:hover{background:#003f88}
+.demo-sim{background:#F07300!important;border-color:#F07300!important;color:#fff!important;font-weight:700}
+.embebido .ibia-cab,.embebido .ibia-areas,.embebido .ibia-bloque-cab h2{display:none}
+.embebido .ibia{padding-top:10px}
+.embebido .ibia-ayuda{font-size:13.5px}
